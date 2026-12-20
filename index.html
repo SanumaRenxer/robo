@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="color-scheme" content="dark">
+<title>ROBOJUNK · Цепная реакция · 7.1</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/game.081979c26d424f.js" as="script" fetchpriority="high">
+<link rel="stylesheet" href="assets/game.bfdcf4a75d3684.css">
+<link rel="preload" href="assets/art/stage.b820ae711ef953.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/art/shop.549a83b818bf2e.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/art/welcome.08d5066d19fbad.webp" as="image" type="image/webp" fetchpriority="high"></head>
+<body>
+<div id="safe71" aria-hidden="true"></div>
+<main id="stage" inert aria-label="ROBOJUNK. Демонстрационная игра">
+ <img id="skin" alt="" draggable="false" hidden>
+ <div id="factory" aria-hidden="true"></div><div id="tunnel" aria-hidden="true"></div>
+ <div id="wires" aria-hidden="true"></div>
+ <div id="mobileFrame" aria-hidden="true"></div>
+ <header class="unit" id="beam">
+  <div class="read" style="left:402px;width:149px"><span id="balTitle">Баланс · демо</span><b id="balance"></b></div>
+  <button class="read" id="summary" style="left:552px;width:209px" title="Сводка сессии"><span>Результат сессии</span><b id="net"></b></button>
+  <div class="read" style="left:763px;width:186px"><span>Время сессии</span><b id="elapsed">00:00:00</b></div>
+  <time id="clock" hidden></time>
+  <button type="button" id="walletTap" aria-label="Баланс и ставка"></button>
+  <button class="nav" id="lang" title="English" aria-label="English"><span>RU</span><i></i><span>EN</span></button>
+  <button class="nav" id="expand" aria-label="Полный экран" title="Полный экран · F">
+   <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="square" aria-hidden="true">
+    <path class="openView" d="M3 8V3H8M16 3H21V8M3 16V21H8M16 21H21V16"/>
+    <path class="closeView" d="M3 8H8V3M16 3V8H21M3 16H8V21M16 21V16H21"/>
+   </svg>
+  </button>
+  <button class="nav" id="rules" style="left:1116px;width:127px">Правила</button>
+  <button class="nav" id="history" style="left:1250px;width:122px">История</button>
+  <button class="nav" id="fair" style="left:1381px;width:133px">Честность</button>
+  <button class="nav" id="sound" aria-label="Звук" title="Звук · M"></button>
+  <button class="nav" id="menu" aria-label="Меню" title="Меню · Esc"></button>
+ </header>
+ <section class="unit" id="leftRack">
+ <button id="dock" class="plate" aria-label="Сборочный док. Правила сборки">
+  <span class="title icy">СБОРОЧНЫЙ ДОК</span>
+  <span id="bay"><canvas id="droid" width="570" height="614" aria-hidden="true"></canvas><canvas id="signal" width="460" height="496" aria-hidden="true"></canvas><canvas id="dockFeed" width="460" height="496" hidden aria-hidden="true"></canvas><i></i></span>
+  <b id="robotName"></b>
+  <span id="part0" class="socket"></span><span id="part1" class="socket"></span>
+  <b id="recipe" class="icy"></b>
+  <span id="instruction"></span>
+ </button>
+ <div id="reply" hidden><div id="callMark"><b></b><canvas id="voicePrint" width="132" height="56"></canvas></div><div id="say6" aria-live="polite"></div><button id="hangDock"></button><div class="life"><i id="prog7"></i></div></div>
+ </section>
+ <section class="unit" id="cage">
+ <div id="field" aria-label="Игровое поле 5 на 3">
+  <canvas width="1728" height="1004" id="board" aria-label="Барабаны"></canvas>
+  <canvas width="1728" height="1004" id="traces" aria-hidden="true"></canvas>
+  <div id="hint" hidden></div>
+  <div id="banner" hidden></div>
+<div id="fault" hidden><canvas id="faultFx" width="1296" height="753" aria-hidden="true"></canvas><div id="linkInfo"><div id="linkID"></div><div id="syncCode">RX-07 &nbsp; / &nbsp; U-235</div><div id="alarmIcon"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 6 L95 83 H5 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 31V58M50 65V72" stroke="currentColor" stroke-width="8"/></svg></div><div id="linkTitle"></div><div id="syncStrip"><span id="syncTitle"></span><div><i id="syncFill"></i></div><b id="syncPercent"></b></div><div id="caption"><b id="caller"></b><div id="subtitle" aria-live="polite"></div></div></div></div>
+<div id="incoming" hidden>
+ <canvas id="feed6" width="1296" height="753" aria-hidden="true"></canvas>
+ <div id="videoMeta"><b><i></i><span id="who6"></span></b><div><time id="linkTime">00:00</time><svg viewBox="0 0 38 24" width="33" height="21" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 23v-5m8 5V13m8 10V9m8 14V5m8 18V1"/></svg></div></div>
+ <div id="greet6"><div id="incomingTitle"></div><div id="answerRow">
+  <button id="answer"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7.2 2 3 2Q1 2 2.3 8A20 20 0 0 0 16 21.7Q22 23 22 21V17L16 14.4 13.5 17Q8 14 7 10.5L10 8Z"/></svg><span></span></button>
+  <button id="decline"></button></div>
+ </div>
+ <div id="talk6" hidden><div aria-live="polite" id="introWords"></div><button id="hang"></button><div class="life"><i id="prog6"></i></div></div>
+</div>
+ </div>
+ </section>
+ <section class="unit" id="rightRack">
+ <button id="core" class="plate" aria-label="Как работает хранилище U-235">
+  <span id="storageTitle" class="title green">ХРАНИЛИЩЕ</span><canvas id="crystal" width="528" height="520" aria-hidden="true"></canvas><span id="halo"></span>
+  <span id="isotope" class="green">U-235</span>
+  <span class="ghead"><b>ЗАКЛАДКИ</b><b id="n" class="green"></b></span>
+  <span id="gauge"></span>
+ </button>
+ <button id="cash" class="action" title="Забрать целые монеты">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#cbeaff" d="M12 1 22 5v6q-1 7-10 12Q3 18 2 11V5Z"/><path fill="#3185c4" d="M12 3v17q7-4 8-10V6Z"/></svg>
+  <b>ЗАБРАТЬ ×1</b><span id="amount"></span>
+ </button>
+ <button id="activate" class="action">
+  <svg id="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0 1 12 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect width="18" height="13" x="3" y="10" rx="2" fill="currentColor"/><path d="M12 14v5" stroke="#262626" stroke-width="3" stroke-linecap="round"/></svg>
+  <svg id="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1h8l-6 8h7L6 24l4-11H3Z" fill="currentColor"/></svg>
+  <b>АКТИВИРОВАТЬ</b><span>×0,5 – ×25</span>
+ </button>
+ </section>
+ <div id="status" role="status" aria-live="polite"></div>
+ <section class="unit" id="desk">
+ <button class="wallet" id="mainBal">ОСНОВНЫЕ</button><button class="wallet" id="bonusBal">БОНУСНЫЕ</button>
+ <label class="legend" id="wagerLabel">СТАВКА</label>
+ <button id="less" class="step" title="Уменьшить ставку" aria-label="Уменьшить ставку"></button>
+ <output id="bet"></output><button id="presetTap" aria-label="Выбор ставки"></button>
+ <button id="more" class="step" title="Увеличить ставку" aria-label="Увеличить ставку"></button>
+ <div id="options" role="group" aria-label="Ставка"></div>
+ <div id="rotor" aria-hidden="true"><canvas id="blades" width="392" height="392"></canvas></div>
+ <button id="spin" title="Крутить или остановить · Пробел"><b id="verb">СПИН</b><small id="rem"></small></button>
+ <span class="legend" id="payLabel">ВЫПЛАТА</span><output id="paid"></output>
+ <button id="detail" title="Как посчитана выплата">РАЗБОР <b>›</b></button>
+ <button id="gift" title="Как получить фриспины">
+ <svg viewBox="0 0 36 36" aria-hidden="true">
+  <defs><linearGradient id="ribbon" x2="0" y2="1"><stop stop-color="#fff7d9"/><stop offset=".5" stop-color="#ffce47"/><stop offset="1" stop-color="#fe8c04"/></linearGradient></defs>
+  <path d="M17 12C5 14 4 4 9 4Q14 4 18 12Q23 2 27 4C33 7 28 14 17 12" fill="none" stroke="url(#ribbon)" stroke-width="2.5"/>
+  <path fill="url(#ribbon)" d="M3 12H33V18H3ZM5 20H31V32H5Z"/><path stroke="#612500" stroke-width="4" d="M18 12V32"/>
+ </svg><span id="fsLabel">Фриспины</span><b id="fsLeft" aria-live="polite">–</b>
+ </button>
+ <button id="autoFree" role="switch" aria-checked="false" title="Автоматически играть только полученные фриспины"><i></i><span>Автофриспины</span></button>
+ </section>
+ <button id="leaveLab" hidden>Тестовый режим · Выйти</button>
+ <canvas id="sparks" width="1672" height="941" aria-hidden="true"></canvas>
+ <div id="notice" role="status" hidden></div>
+</main>
+<div id="pre"><b>ROBO<span>JUNK</span></b><progress id="load" value="0" max="100" aria-label="Загрузка станции"></progress><div class="bootLine"><label id="bootLabel" for="load">Загрузка станции</label><span id="bootValue" aria-hidden="true">0%</span></div></div>
+<dialog id="page" aria-labelledby="pTitle">
+ <div class="box">
+  <div class="top"><div><div class="kicker" id="kicker">ROBOJUNK</div><h1 id="pTitle"></h1></div><button class="x" aria-label="Закрыть" data-cmd="exit">×</button></div>
+  <div id="tabs"></div><div id="content"></div>
+ </div>
+</dialog>
+<noscript>Для игры включите JavaScript в браузере.</noscript>
+<script src="assets/game.081979c26d424f.js" onerror="document.getElementById('bootLabel').textContent=location.protocol==='file:'?'Распакуйте архив целиком и откройте index.html в папке игры.':'Не удалось загрузить игру. Обновите страницу.'"></script>
+</body></html>
